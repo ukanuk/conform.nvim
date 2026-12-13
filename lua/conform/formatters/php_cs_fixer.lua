@@ -12,5 +12,8 @@ return {
   }, "php-cs-fixer"),
   args = { "fix", "$FILENAME" },
   stdin = false,
+  -- With --path-mode=intersection, php-cs-fixer only formats files matched by the
+  -- Finder in its config, and the Finder ignores hidden files. Use a non-hidden temp file.
+  tmpfile_format = "conform.$RANDOM.$FILENAME",
   cwd = util.root_file({ "composer.json" }),
 }
